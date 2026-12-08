@@ -304,20 +304,37 @@
 
                 <!-- Left side thumbnails -->
                 <div class="col-sm-1 d-flex flex-column align-items-center">
-                    <img src=" 61McAP1cPML._SX679_.jpg" alt="" class="thumb active"
-                        data-large=" 61McAP1cPML._SX679_.jpg">
-                    <img src=" img2.jpg" alt="" class="thumb" data-large=" im2.jpg">
-                    <img src=" im3.jpg" alt="" class="thumb" data-large=" im3.jpg">
-                    <img src=" im4.jpg" alt="" class="thumb" data-large=" im4.jpg">
-                    <img src=" im5.jpg" alt="" class="thumb" data-large=" im5.jpg">
-                    <img src=" im6.jpg" alt="" class="thumb" data-large=" im6.jpg">
+                    <button type="button" class="thumb p-0 bg-white active" aria-label="Watch photo 1"
+                        aria-pressed="true" aria-controls="mainImage" data-large="61McAP1cPML._SX679_.jpg">
+                        <img src="61McAP1cPML._SX679_.jpg" class="w-100 h-100 rounded object-fit-cover" alt="">
+                    </button>
+                    <button type="button" class="thumb p-0 bg-white" aria-label="Watch photo 2"
+                        aria-pressed="false" aria-controls="mainImage" data-large="im2.jpg">
+                        <img src="img2.jpg" class="w-100 h-100 rounded object-fit-cover" alt="">
+                    </button>
+                    <button type="button" class="thumb p-0 bg-white" aria-label="Watch photo 3"
+                        aria-pressed="false" aria-controls="mainImage" data-large="im3.jpg">
+                        <img src="im3.jpg" class="w-100 h-100 rounded object-fit-cover" alt="">
+                    </button>
+                    <button type="button" class="thumb p-0 bg-white" aria-label="Watch photo 4"
+                        aria-pressed="false" aria-controls="mainImage" data-large="im4.jpg">
+                        <img src="im4.jpg" class="w-100 h-100 rounded object-fit-cover" alt="">
+                    </button>
+                    <button type="button" class="thumb p-0 bg-white" aria-label="Watch photo 5"
+                        aria-pressed="false" aria-controls="mainImage" data-large="im5.jpg">
+                        <img src="im5.jpg" class="w-100 h-100 rounded object-fit-cover" alt="">
+                    </button>
+                    <button type="button" class="thumb p-0 bg-white" aria-label="Watch photo 6"
+                        aria-pressed="false" aria-controls="mainImage" data-large="im6.jpg">
+                        <img src="im6.jpg" class="w-100 h-100 rounded object-fit-cover" alt="">
+                    </button>
                 </div>
 
                 <!-- Main image -->
                 <div class="col-sm-3">
                     <div class="bg-light p-2 text-center">
                         <i class="fa-solid fa-arrow-up-from-bracket ms-5 "></i>
-                        <img id="mainImage" src=" 61McAP1cPML._SX679_.jpg" class="main-img" alt="Main Product">
+                        <img id="mainImage" src="61McAP1cPML._SX679_.jpg" class="main-img" alt="Tissot Seastar watch, photo 1">
                     </div>
                 </div>
 
@@ -401,11 +418,15 @@
         const thumbnails = document.querySelectorAll('.thumb');
         const mainImage = document.getElementById('mainImage');
 
-        thumbnails.forEach(img => {
-            img.addEventListener('click', function () {
-                thumbnails.forEach(th => th.classList.remove('active'));
-                this.classList.add('active');
-                mainImage.src = this.getAttribute('data-large');
+        thumbnails.forEach((button, index) => {
+            button.addEventListener('click', () => {
+                thumbnails.forEach(thumbnail => {
+                    const selected = thumbnail === button;
+                    thumbnail.classList.toggle('active', selected);
+                    thumbnail.setAttribute('aria-pressed', String(selected));
+                });
+                mainImage.src = button.dataset.large;
+                mainImage.alt = 'Tissot Seastar watch, photo ' + (index + 1);
             });
         });
     </script>
