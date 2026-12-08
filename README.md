@@ -2,6 +2,8 @@
 
 A static storefront exercise modeled on an Amazon product-detail page for a Tissot Seastar watch. The page includes product photos, prices, offers, seller information and cart controls.
 
+[Open the live demo on Vercel](https://adityagit-amazon-cart-demo.vercel.app)
+
 ## Preview
 
 Open [index.html](index.html) directly, or run `python -m http.server 8000` from this folder and visit [localhost on port 8000](http://localhost:8000/). The [Bootstrap stylesheet](bootstrap.css), [JavaScript bundle](bootstrap.bundle.min.js) and [site styles](style.css) are included alongside the entry page.
